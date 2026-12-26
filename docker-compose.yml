@@ -1,0 +1,12 @@
+services:
+  friends-club:
+    build: .
+    container_name: friends-club-server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data.json:/app/data.json
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
